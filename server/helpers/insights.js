@@ -7,12 +7,18 @@ export function buildInsights(stats) {
     insights.push("No books logged yet. Your movies and games are winning this one.");
   }
 
-  const gameHours = stats.game_minutes / 60;
-  const workoutHours = stats.workout_minutes / 60;
-  if (gameHours > 0 && gameHours > workoutHours * 2) {
-    insights.push(`This month: ${gameHours.toFixed(1)} hrs gaming vs ${workoutHours.toFixed(1)} hrs working out.`);
-  } else if (workoutHours > 0 && workoutHours >= gameHours) {
-    insights.push(`You've put more time into the gym (${workoutHours.toFixed(1)} hrs) than games this month. Nice.`);
+  const gameMinutes = stats.game_minutes;
+  const workoutMinutes = stats.workout_minutes;
+  const gameHours = (gameMinutes / 60).toFixed(1);
+  const workoutHours = (workoutMinutes / 60).toFixed(1);
+  if (gameMinutes > 0 && gameMinutes === workoutMinutes) {
+    insights.push(`Even split this month: ${gameHours} hrs gaming and ${workoutHours} hrs working out.`);
+  } else if (gameMinutes > 0 && gameMinutes > workoutMinutes * 2) {
+    insights.push(`This month: ${gameHours} hrs gaming vs ${workoutHours} hrs working out.`);
+  } else if (gameMinutes > workoutMinutes) {
+    insights.push(`A bit more time gaming (${gameHours} hrs) than working out (${workoutHours} hrs) this month.`);
+  } else if (workoutMinutes > gameMinutes) {
+    insights.push(`You've put more time into the gym (${workoutHours} hrs) than games (${gameHours} hrs) this month. Nice.`);
   }
 
   if (stats.workouts > stats.workouts_last_month_same_point) {
