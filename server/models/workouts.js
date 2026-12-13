@@ -24,7 +24,7 @@ export async function getWorkout(userId, id) {
     return null;
   }
   const exercises = await pool.query(
-    "SELECT id, name, sets, reps, weight FROM workout_exercises WHERE workout_id = $1 ORDER BY id",
+    "SELECT id, kind, name, sets, reps, weight, duration_min, intensity FROM workout_exercises WHERE workout_id = $1 ORDER BY id",
     [id]
   );
   return { ...workout.rows[0], exercises: exercises.rows };
@@ -41,8 +41,9 @@ export async function createWorkout(userId, { workout_date, notes, length, exerc
     const workoutId = result.rows[0].id;
     for (const exercise of exercises) {
       await client.query(
-        "INSERT INTO workout_exercises (workout_id, name, sets, reps, weight) VALUES ($1, $2, $3, $4, $5)",
-        [workoutId, exercise.name, exercise.sets, exercise.reps, exercise.weight]
+        `INSERT INTO workout_exercises (workout_id, kind, name, sets, reps, weight, duration_min, intensity)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [workoutId, exercise.kind, exercise.name, exercise.sets, exercise.reps, exercise.weight, exercise.duration_min, exercise.intensity]
       );
     }
     await client.query("COMMIT");
@@ -69,23 +70,24 @@ export async function deleteWorkout(userId, id) {
   return result.rowCount > 0;
 }
 
-export async function addExercise(userId, workoutId, { name, sets, reps, weight }) {
+export async function addExercise(userId, workoutId, e) {
   const result = await pool.query(
-    `INSERT INTO workout_exercises (workout_id, name, sets, reps, weight)
-     SELECT w.id, $3, $4, $5, $6 FROM workouts w WHERE w.id = $1 AND w.user_id = $2
-     RETURNING id, name, sets, reps, weight`,
-    [workoutId, userId, name, sets, reps, weight]
+    `INSERT INTO workout_exercises (workout_id, kind, name, sets, reps, weight, duration_min, intensity)
+     SELECT w.id, $3, $4, $5, $6, $7, $8, $9 FROM workouts w WHERE w.id = $1 AND w.user_id = $2
+     RETURNING id, kind, name, sets, reps, weight, duration_min, intensity`,
+    [workoutId, userId, e.kind, e.name, e.sets, e.reps, e.weight, e.duration_min, e.intensity]
   );
   return result.rows[0] || null;
 }
 
-export async function updateExercise(userId, id, { name, sets, reps, weight }) {
+export async function updateExercise(userId, id, x) {
   const result = await pool.query(
-    `UPDATE workout_exercises e SET name = $3, sets = $4, reps = $5, weight = $6
+    `UPDATE workout_exercises e
+     SET kind = $3, name = $4, sets = $5, reps = $6, weight = $7, duration_min = $8, intensity = $9
      FROM workouts w
      WHERE e.id = $1 AND e.workout_id = w.id AND w.user_id = $2
-     RETURNING e.id, e.name, e.sets, e.reps, e.weight`,
-    [id, userId, name, sets, reps, weight]
+     RETURNING e.id, e.kind, e.name, e.sets, e.reps, e.weight, e.duration_min, e.intensity`,
+    [id, userId, x.kind, x.name, x.sets, x.reps, x.weight, x.duration_min, x.intensity]
   );
   return result.rows[0] || null;
 }

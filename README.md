@@ -68,7 +68,7 @@ Book search works with no key. Without `USDA_API_KEY` the meal builder falls bac
 | Widget | What it does |
 | --- | --- |
 | Media | Log books, movies and games. Search TMDB, RAWG or Open Library to fill in cover art, year, director/author/developer and genres. Status, half-star rating, notes, time spent. |
-| Fitness | Log workouts with any number of exercises (sets, reps, weight). |
+| Fitness | Log workouts with any number of exercises. Each exercise is either strength (sets, reps, weight) or cardio (minutes and light/moderate/hard intensity). |
 | Nutrition | Daily calorie and macro targets from your weight, height, age, sex, activity level and goal (cut, maintain or bulk), with progress bars for today. Build meals from ingredients (USDA FoodData Central) with calories and macros calculated per ingredient, or quick-add a meal with just calories. "Log again" repeats a past meal. Daily calorie chart and weigh-ins with a weight graph. |
 | Sleep | Hours and quality per night, with a graph. |
 | Mood | One rating per day, 0.5–5 stars. Rate today straight from the dashboard. |
@@ -111,6 +111,7 @@ Migrations live in `server/migrations/`.
 - `users`, `sessions` (from the starter)
 - `widgets`: catalog of available widgets (seeded by its migration)
 - `user_widgets`: many-to-many between users and widgets, with `enabled` and `position`
+- `workout_exercises.kind` is `strength` or `cardio`; strength rows use `sets`/`reps`/`weight` and cardio rows use `duration_min`/`intensity` (checked by the server and by database constraints).
 - `media_entries` also stores the linked catalog item (`external_source`, `external_id`, `cover_url`, `release_year`, `creator`, `genres`)
 - `nutrition_profiles`: one row per user (one-to-one). Targets are calculated from it on request with the Mifflin-St Jeor formula, not stored.
 - `meal_ingredients` belongs to `meal_logs` (one-to-many, cascade delete). The server looks up each ingredient in USDA, converts the amount to grams and calculates its calories, then saves the meal's total in `meal_logs.calories` in the same transaction.

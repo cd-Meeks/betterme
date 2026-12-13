@@ -2028,3 +2028,87 @@ input[type="range"] {
   text-decoration: none;
   outline: 1px solid var(--primary);
 }
+
+/* ==========================================================
+   Strength / cardio exercises
+   ========================================================== */
+
+/* Row layout: type toggle, name, then three detail inputs and buttons */
+.exercise-row {
+  grid-template-columns: 150px minmax(0, 2fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 0.9fr) 150px;
+}
+
+/* Cardio's intensity dropdown takes the space of reps and weight */
+.span-cols-2 {
+  grid-column: span 2;
+}
+
+/* Two-button Strength / Cardio switch */
+.kind-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.kind-toggle button {
+  flex: 1;
+  border: none;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.3rem;
+  cursor: pointer;
+}
+
+.kind-toggle button.active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+/* Saved exercises on the workout page */
+.exercise-static {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kind-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kind-strength {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.kind-cardio {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+@media (max-width: 800px) {
+  .exercise-row {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .exercise-row .kind-toggle,
+  .exercise-row input[aria-label="Exercise name"] {
+    grid-column: span 3;
+  }
+
+  .exercise-row .row-buttons {
+    grid-column: span 3;
+    justify-content: flex-start;
+  }
+}

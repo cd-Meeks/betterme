@@ -5,8 +5,9 @@ import { useFetch } from "../hooks/useFetch";
 import { PageStatus } from "../components/PageStatus";
 import { api } from "../utils/api";
 import { today, formatDate, formatMinutes } from "../utils/dates";
+import { EMPTY_EXERCISE, exercisePayload } from "../utils/exercises";
+import { ExerciseInputs } from "../components/ExerciseInputs";
 
-const EMPTY_EXERCISE = { name: "", sets: "", reps: "", weight: "" };
 
 export default function FitnessPage() {
   const user = useRequireUser();
@@ -16,8 +17,8 @@ export default function FitnessPage() {
   const [exercises, setExercises] = useState([{ ...EMPTY_EXERCISE }]);
   const [formError, setFormError] = useState("");
 
-  function updateExercise(index, field, value) {
-    setExercises((list) => list.map((ex, i) => (i === index ? { ...ex, [field]: value } : ex)));
+  function updateExercise(index, value) {
+    setExercises((list) => list.map((ex, i) => (i === index ? value : ex)));
   }
 
   function removeExercise(index) {
@@ -36,7 +37,7 @@ export default function FitnessPage() {
           notes: workout.notes,
           exercises: exercises
             .filter((ex) => ex.name.trim() !== "")
-            .map((ex) => ({ name: ex.name, sets: toNumber(ex.sets), reps: toNumber(ex.reps), weight: toNumber(ex.weight) })),
+            .map(exercisePayload),
         },
       });
       navigate(`/fitness/${saved.id}`);
@@ -73,16 +74,12 @@ export default function FitnessPage() {
 
         <h3 className="subhead">Exercises</h3>
         <div className="exercise-rows">
-          <div className="exercise-row exercise-head">
-            <span>Exercise</span><span>Sets</span><span>Reps</span><span>Weight</span><span />
-          </div>
           {exercises.map((ex, i) => (
             <div key={i} className="exercise-row">
-              <input aria-label="Exercise name" placeholder="Bench Press" value={ex.name} onChange={(e) => updateExercise(i, "name", e.target.value)} />
-              <input aria-label="Sets" type="number" min="0" value={ex.sets} onChange={(e) => updateExercise(i, "sets", e.target.value)} />
-              <input aria-label="Reps" type="number" min="0" value={ex.reps} onChange={(e) => updateExercise(i, "reps", e.target.value)} />
-              <input aria-label="Weight" type="number" min="0" step="0.5" value={ex.weight} onChange={(e) => updateExercise(i, "weight", e.target.value)} />
-              <button type="button" className="btn btn-small btn-ghost" onClick={() => removeExercise(i)} disabled={exercises.length === 1} aria-label="Remove exercise">✕</button>
+              <ExerciseInputs value={ex} onChange={(value) => updateExercise(i, value)} />
+              <span className="row-buttons">
+                <button type="button" className="btn btn-small btn-ghost" onClick={() => removeExercise(i)} disabled={exercises.length === 1} aria-label="Remove exercise">✕</button>
+              </span>
             </div>
           ))}
         </div>

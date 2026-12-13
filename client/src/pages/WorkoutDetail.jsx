@@ -6,26 +6,24 @@ import { PageStatus } from "../components/PageStatus";
 import { ConfirmDelete } from "../components/ConfirmDelete";
 import { api } from "../utils/api";
 import { today, formatDate, formatMinutes } from "../utils/dates";
+import { EMPTY_EXERCISE, exercisePayload, exerciseSummary } from "../utils/exercises";
+import { ExerciseInputs } from "../components/ExerciseInputs";
 
-const EMPTY_EXERCISE = { name: "", sets: "", reps: "", weight: "" };
 const toNumber = (value) => (value === "" || value === null ? null : Number(value));
 
 function ExerciseForm({ initial, onSave, onCancel, submitLabel }) {
-  const [ex, setEx] = useState(initial);
+  const [ex, setEx] = useState({ ...EMPTY_EXERCISE, ...initial, intensity: initial.intensity ?? "moderate" });
 
   function handleSubmit(e) {
     e.preventDefault();
-    onSave({ name: ex.name, sets: toNumber(ex.sets), reps: toNumber(ex.reps), weight: toNumber(ex.weight) }).then((ok) => {
+    onSave(exercisePayload(ex)).then((ok) => {
       if (ok && !onCancel) setEx(EMPTY_EXERCISE);
     });
   }
 
   return (
     <form className="exercise-row" onSubmit={handleSubmit}>
-      <input aria-label="Exercise name" placeholder="Exercise" value={ex.name} onChange={(e) => setEx({ ...ex, name: e.target.value })} required />
-      <input aria-label="Sets" type="number" min="0" placeholder="Sets" value={ex.sets ?? ""} onChange={(e) => setEx({ ...ex, sets: e.target.value })} />
-      <input aria-label="Reps" type="number" min="0" placeholder="Reps" value={ex.reps ?? ""} onChange={(e) => setEx({ ...ex, reps: e.target.value })} />
-      <input aria-label="Weight" type="number" min="0" step="0.5" placeholder="Weight" value={ex.weight ?? ""} onChange={(e) => setEx({ ...ex, weight: e.target.value })} />
+      <ExerciseInputs value={ex} onChange={setEx} />
       <span className="row-buttons">
         <button type="submit" className="btn btn-small btn-primary">{submitLabel}</button>
         {onCancel && <button type="button" className="btn btn-small btn-ghost" onClick={onCancel}>Cancel</button>}
@@ -126,9 +124,6 @@ export default function WorkoutDetail() {
 
       <div className="card">
         <div className="exercise-rows">
-          <div className="exercise-row exercise-head">
-            <span>Exercise</span><span>Sets</span><span>Reps</span><span>Weight</span><span />
-          </div>
           {workout.exercises.map((ex) =>
             editingId === ex.id ? (
               <ExerciseForm
@@ -143,11 +138,10 @@ export default function WorkoutDetail() {
                 }}
               />
             ) : (
-              <div key={ex.id} className="exercise-row exercise-static">
-                <strong>{ex.name}</strong>
-                <span>{ex.sets ?? "—"}</span>
-                <span>{ex.reps ?? "—"}</span>
-                <span>{ex.weight !== null ? `${ex.weight} lbs` : "—"}</span>
+              <div key={ex.id} className="exercise-static">
+                <span className={`kind-badge kind-${ex.kind}`}>{ex.kind === "cardio" ? "Cardio" : "Strength"}</span>
+                <strong className="grow">{ex.name}</strong>
+                <span className="muted">{exerciseSummary(ex)}</span>
                 <span className="row-buttons">
                   <button type="button" className="btn btn-small btn-ghost" onClick={() => setEditingId(ex.id)}>Edit</button>
                   <ConfirmDelete onConfirm={() => run(() => api(`/api/exercises/${ex.id}`, { method: "DELETE" }))} />

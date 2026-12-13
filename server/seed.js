@@ -46,8 +46,8 @@ async function seed() {
 
   const lifts = [
     [["Bench Press", 4, 8, 155], ["Incline Dumbbell Press", 3, 10, 50], ["Tricep Pushdown", 3, 12, 40]],
-    [["Squat", 4, 6, 205], ["Romanian Deadlift", 3, 8, 155], ["Leg Press", 3, 12, 270]],
-    [["Pull-ups", 4, 8, 0], ["Barbell Row", 4, 8, 135], ["Bicep Curl", 3, 12, 30]],
+    [["Squat", 4, 6, 205], ["Romanian Deadlift", 3, 8, 155], ["Leg Press", 3, 12, 270], ["Incline Walk", "cardio", 15, "moderate"]],
+    [["Pull-ups", 4, 8, 0], ["Barbell Row", 4, 8, 135], ["Bicep Curl", 3, 12, 30], ["Bike", "cardio", 20, "hard"]],
   ];
   let workoutCount = 0;
   for (let ago = 34; ago >= 0; ago--) {
@@ -61,6 +61,13 @@ async function seed() {
       [id, daysAgo(ago), 50 + (ago % 4) * 10, ago % 5 === 0 ? "Felt strong today" : null, ago]
     );
     for (const [name, sets, reps, weight] of pick(lifts, workoutCount)) {
+      if (sets === "cardio") {
+        await pool.query(
+          "INSERT INTO workout_exercises (workout_id, kind, name, duration_min, intensity) VALUES ($1, 'cardio', $2, $3, $4)",
+          [result.rows[0].id, name, reps, weight]
+        );
+        continue;
+      }
       await pool.query(
         "INSERT INTO workout_exercises (workout_id, name, sets, reps, weight) VALUES ($1, $2, $3, $4, $5)",
         [result.rows[0].id, name, sets, reps, weight + Math.floor((34 - ago) / 7) * 5]

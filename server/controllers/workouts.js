@@ -24,14 +24,31 @@ function parseWorkout(body) {
   return { workout };
 }
 
+const INTENSITIES = ["light", "moderate", "hard"];
+
 function parseExercise(body) {
+  const kind = body.kind === "cardio" ? "cardio" : "strength";
+  const name = cleanText(body.name);
+  if (!name) return { error: "Exercise name is required." };
+
+  if (kind === "cardio") {
+    const duration = optionalNumber(body.duration_min);
+    if (!Number.isInteger(duration) || duration <= 0 || duration > 1440) return { error: `Minutes for ${name} must be a whole number above 0.` };
+    if (!INTENSITIES.includes(body.intensity)) return { error: `Pick an intensity for ${name}.` };
+    return {
+      exercise: { kind, name, sets: null, reps: null, weight: null, duration_min: duration, intensity: body.intensity },
+    };
+  }
+
   const exercise = {
-    name: cleanText(body.name),
+    kind,
+    name,
     sets: optionalNumber(body.sets),
     reps: optionalNumber(body.reps),
     weight: optionalNumber(body.weight),
+    duration_min: null,
+    intensity: null,
   };
-  if (!exercise.name) return { error: "Exercise name is required." };
   for (const field of ["sets", "reps"]) {
     if (exercise[field] !== null && (!Number.isInteger(exercise[field]) || exercise[field] < 0)) {
       return { error: `${field} must be a whole number.` };
