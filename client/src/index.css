@@ -1,0 +1,2030 @@
+/* ==========================================================
+   BetterMe styles
+   Light, calm dashboard look. Colors live in the variables
+   below so the whole theme can be changed in one place.
+   ========================================================== */
+
+:root {
+  /* Base colors (light mode) */
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-2: #f6f4f0;
+  --border: #e6e2da;
+  --text: #24221f;
+  --muted: #7a756c;
+  --star-empty: #d9d4ca;
+
+  /* Accent colors */
+  --primary: #5b5bd6;
+  --primary-dark: #4646b8;
+  --primary-soft: color-mix(in srgb, var(--primary) 13%, var(--surface));
+  --danger: #d1495b;
+  --danger-soft: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --good: #2e9e6b;
+  --good-soft: color-mix(in srgb, var(--good) 14%, var(--surface));
+  --warn: #e07a3f;
+  --star: #f2b01e;
+  --on-primary: #ffffff;
+
+  /* Media mix colors (books, movies, games) */
+  --book: #2e9e6b;
+  --movie: #5b5bd6;
+  --game: #e07a3f;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(36, 34, 31, 0.04), 0 4px 16px rgba(36, 34, 31, 0.05);
+  --shadow-strong: 0 8px 24px rgba(36, 34, 31, 0.12);
+
+  color-scheme: light;
+}
+
+/* Dark mode: same variable names, darker values. Set by the toggle in the navbar */
+:root[data-theme="dark"] {
+  --bg: #15161a;
+  --surface: #1f2026;
+  --surface-2: #282a31;
+  --border: #33353d;
+  --text: #ebe9e4;
+  --muted: #9b988f;
+  --star-empty: #45474f;
+
+  --primary: #8a8af0;
+  --primary-dark: #a3a3f5;
+  --danger: #ef6b7c;
+  --good: #4cc38a;
+  --warn: #f0995f;
+  --star: #f5c14a;
+  --on-primary: #15161a;
+
+  --book: #4cc38a;
+  --movie: #8a8af0;
+  --game: #f0995f;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-strong: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.7rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.center {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+small {
+  font-size: 0.82rem;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar-brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.navbar-brand span {
+  color: var(--primary);
+}
+
+.navbar-brand:hover {
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+/* Nav links get a pill highlight when they're the current page */
+.navbar-links a {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.navbar-links a:hover {
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface-2);
+}
+
+.navbar-links a.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.navbar-icon {
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.navbar-icon.active {
+  color: var(--primary);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-primary);
+}
+
+.btn-ghost-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.btn-ghost-danger:hover {
+  background: var(--danger-soft);
+}
+
+.btn-small {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+/* Inline "Sure? Yes / No" delete confirmation */
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+/* ---------- Forms ---------- */
+
+.form-page {
+  max-width: 420px;
+  margin: 3rem auto;
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-page form .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary-soft);
+  border-color: var(--primary);
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: var(--primary);
+}
+
+/* Three-column grid for the logging forms; collapses on small screens */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 1rem;
+}
+
+.form-grid .form-group {
+  margin-bottom: 0.75rem;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.span-3 {
+  grid-column: span 3;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.error-message {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Cards and page layout ---------- */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.form-card {
+  margin-bottom: 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header p {
+  margin: 0;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.two-col .card {
+  margin-bottom: 1rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.subhead {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Dashboard widgets ---------- */
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.1rem;
+}
+
+/* Every widget gets its own accent color. Setting --primary inside a widget
+   recolors its charts, links, bars and buttons automatically */
+.widget-media { --accent: #d6457a; }
+.widget-fitness { --accent: #e0703f; }
+.widget-nutrition { --accent: #2e9e6b; }
+.widget-sleep { --accent: #4a7fd6; }
+.widget-mood { --accent: #d99a12; }
+.widget-activity { --accent: #1f9e9e; }
+.widget-balance { --accent: #9b5bd6; }
+.widget-weekly { --accent: #6b7f99; }
+
+:root[data-theme="dark"] .widget-media { --accent: #f06b98; }
+:root[data-theme="dark"] .widget-fitness { --accent: #f28d5c; }
+:root[data-theme="dark"] .widget-nutrition { --accent: #4cc38a; }
+:root[data-theme="dark"] .widget-sleep { --accent: #74a2f0; }
+:root[data-theme="dark"] .widget-mood { --accent: #f0b73a; }
+:root[data-theme="dark"] .widget-activity { --accent: #3fc4c4; }
+:root[data-theme="dark"] .widget-balance { --accent: #b98af0; }
+:root[data-theme="dark"] .widget-weekly { --accent: #93a6c2; }
+
+.widget,
+.add-widget-item {
+  --primary: var(--accent);
+  --primary-dark: var(--accent);
+  --primary-soft: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+
+/* Fixed-size card: the header stays put and the body scrolls */
+.widget {
+  height: 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--accent);
+  overflow: hidden;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.widget.is-dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.75rem 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.widget-header h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+/* Colored icon bubble next to each widget's title */
+.widget-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: var(--muted);
+  font-size: 1.1rem;
+  padding: 0.2rem 0.3rem;
+  border-radius: 6px;
+  user-select: none;
+  touch-action: none;
+}
+
+.drag-handle:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.widget-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The X in the corner that removes a widget from the dashboard */
+.widget-remove {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.widget-remove:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.widget-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.85rem 1.1rem 1.1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* "+ Add widget" button and its menu of hidden widgets */
+.add-widget {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.add-widget-button {
+  border-style: dashed;
+  padding: 0.7rem 1.6rem;
+}
+
+.add-widget-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  width: min(420px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-strong);
+  padding: 0.4rem;
+  z-index: 30;
+}
+
+.add-widget-menu p {
+  margin: 0.6rem;
+}
+
+.add-widget-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.add-widget-item:hover {
+  background: var(--primary-soft);
+}
+
+.add-plus {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-2);
+}
+
+/* Calorie target and macro bars inside the nutrition widget */
+.stat-of {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.mini-macros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.mini-macro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.widget-prompt {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Big number + label pairs at the top of widgets */
+.stat-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat {
+  flex: 1;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Compact list used inside widgets */
+.widget-list,
+.feed,
+.simple-list,
+.insights,
+.entry-list,
+.customize-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.widget-list li,
+.feed li,
+.simple-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.widget-list li:first-child,
+.feed li:first-child,
+.simple-list li:first-child {
+  border-top: none;
+}
+
+.widget-list a {
+  color: inherit;
+}
+
+.widget-list a:hover {
+  text-decoration: none;
+}
+
+.widget-list strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.media-icon {
+  font-size: 1.2rem;
+}
+
+.media-icon.big {
+  font-size: 1.8rem;
+}
+
+.feed li {
+  font-size: 0.9rem;
+}
+
+.feed-icon {
+  width: 1.5rem;
+  text-align: center;
+}
+
+.pill {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Quick-add meal form inside the nutrition widget */
+.quick-add {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.quick-add input:last-of-type {
+  max-width: 80px;
+}
+
+/* Mood widget: one little bar per day */
+.mood-strip {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-end;
+  height: 70px;
+  margin-top: 0.75rem;
+}
+
+.mood-day {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--muted);
+}
+
+.mood-bar {
+  width: 100%;
+  max-width: 28px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--star) 55%, var(--surface)), var(--star));
+  border-radius: 6px 6px 3px 3px;
+}
+
+/* Balance widget: stacked media mix bar */
+.mix-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+}
+
+.mix-books {
+  background: var(--book);
+}
+
+.mix-movies {
+  background: var(--movie);
+}
+
+.mix-games {
+  background: var(--game);
+}
+
+.mix-legend {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.4rem 0 0.75rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+.insights li {
+  background: var(--surface-2);
+  border-left: 3px solid var(--primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 8px 8px 0;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* Weekly snapshot table */
+.weekly {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.weekly th {
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  padding-bottom: 0.3rem;
+}
+
+.weekly td {
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.delta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.delta-up {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.delta-down {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.delta-same {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* ---------- Star rating ---------- */
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.star {
+  position: relative;
+  color: var(--star-empty);
+  line-height: 1;
+}
+
+.stars-sm .star {
+  font-size: 0.95rem;
+}
+
+.stars-md .star {
+  font-size: 1.3rem;
+}
+
+.stars-lg .star {
+  font-size: 2rem;
+}
+
+.star-full {
+  color: var(--star);
+}
+
+/* Half star: gold on the left half, gray on the right */
+.star-half {
+  background: linear-gradient(90deg, var(--star) 50%, var(--star-empty) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Invisible click targets covering each half of a star */
+.star-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.star-hit-left {
+  left: 0;
+}
+
+.star-hit-right {
+  right: 0;
+}
+
+.stars-value {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 2rem;
+}
+
+/* ---------- Charts (hand-built SVG) ---------- */
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-grid {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+}
+
+.chart-label {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.chart-value {
+  font-size: 11px;
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.chart-area {
+  fill: var(--primary-soft);
+  opacity: 0.7;
+}
+
+.chart-dot {
+  fill: var(--surface);
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.chart-bar {
+  fill: var(--primary);
+  opacity: 0.85;
+}
+
+/* Bigger text for the narrow charts inside dashboard widgets */
+.widget .chart-label,
+.widget .chart-value {
+  font-size: 10px;
+}
+
+.chart-bar:hover {
+  opacity: 1;
+}
+
+/* Dashed line for a goal, like 8 hours of sleep */
+.chart-goal {
+  stroke: var(--good);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.5;
+}
+
+/* ---------- Tracker pages ---------- */
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.entry-link {
+  color: inherit;
+}
+
+.entry-link:hover {
+  text-decoration: none;
+}
+
+.entry-notes {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.tab {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--on-primary);
+}
+
+.day-group {
+  padding: 0.9rem 1.1rem;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.weigh-ins {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.weigh-ins summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Exercise table: name, sets, reps, weight, buttons */
+.exercise-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.exercise-row {
+  display: grid;
+  grid-template-columns: 2.2fr 0.7fr 0.7fr 0.9fr 150px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.exercise-head {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.exercise-static {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.row-buttons {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: flex-end;
+  min-width: 130px;
+}
+
+/* ---------- Customize page ---------- */
+
+.customize-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.8rem 1.1rem;
+  margin-bottom: 0.6rem;
+  transition: opacity 0.15s;
+}
+
+.customize-list li.is-off {
+  opacity: 0.55;
+}
+
+.reorder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* Toggle switch built from a hidden checkbox */
+.switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--star-empty);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.switch input:checked + .slider {
+  background: var(--primary);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 800px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar-links {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .two-col,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2,
+  .span-3 {
+    grid-column: span 1;
+  }
+
+  .widget-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-header {
+    flex-wrap: wrap;
+  }
+
+  /* Hide the edit/delete text buttons' extra space on phones */
+  .entry {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================
+   Media lookups (TMDB, RAWG, Open Library)
+   ========================================================== */
+
+/* Cover art. Book covers and movie posters are tall, game art is wide */
+.cover {
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--surface-2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.cover-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+
+/* All covers are square so posters, book covers and game art line up.
+   object-fit: cover crops the image to fill the square */
+.cover-xs {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.cover-sm {
+  width: 44px;
+  height: 44px;
+  font-size: 1.1rem;
+}
+
+.cover-md {
+  width: 64px;
+  height: 64px;
+  font-size: 1.6rem;
+}
+
+/* Search box with a dropdown of matches under the title field */
+.catalog-search {
+  position: relative;
+}
+
+.catalog-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-strong);
+  padding: 0.3rem;
+}
+
+.catalog-result {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.catalog-result:hover:not(:disabled) {
+  background: var(--primary-soft);
+}
+
+.catalog-note {
+  margin: 0;
+  padding: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.catalog-error {
+  color: var(--danger);
+}
+
+/* Preview of the linked title inside the form */
+.linked-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.year {
+  font-weight: 500;
+}
+
+/* Attribution footer required by TMDB, RAWG and Open Library */
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+/* ==========================================================
+   Meal builder (ingredients from USDA FoodData Central)
+   ========================================================== */
+
+.builder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.builder-header h2 {
+  margin: 0;
+}
+
+.tabs-small {
+  margin: 0;
+}
+
+.tabs-small .tab {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* Ingredient table: name, amount, unit, calories, remove */
+.ingredient-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) 90px minmax(0, 1.6fr) 90px 40px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ingredient-head {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ingredient-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ingredient-cal {
+  text-align: right;
+  padding-right: 0.5rem;
+}
+
+/* Search box and custom button side by side */
+.ingredient-add {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.ingredient-add .catalog-search {
+  flex: 1;
+}
+
+.meal-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 1rem 0 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--primary-soft);
+  border-radius: 10px;
+}
+
+.meal-total strong {
+  font-size: 1.2rem;
+}
+
+.fine-print {
+  font-size: 0.75rem;
+  margin: 0.75rem 0 0;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Meals in the history list, with an expandable ingredient list */
+.meal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.meal-row {
+  border-top: 1px solid var(--border);
+  padding: 0.45rem 0;
+}
+
+.meal-row:first-child {
+  border-top: none;
+}
+
+.meal-row-main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.ingredient-list {
+  list-style: none;
+  margin: 0.35rem 0 0.2rem 1rem;
+  padding: 0 0 0 0.75rem;
+  border-left: 2px solid var(--primary-soft);
+  font-size: 0.88rem;
+}
+
+.ingredient-list li {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+@media (max-width: 800px) {
+  .ingredient-row {
+    grid-template-columns: minmax(0, 1fr) 70px 40px;
+  }
+
+  .ingredient-row select,
+  .ingredient-row input[aria-label="Unit"] {
+    grid-column: 1 / 2;
+  }
+
+  .ingredient-head {
+    display: none;
+  }
+
+  .ingredient-add {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Keep each ingredient's details on one line in the meal history */
+.ingredient-list .grow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+/* ==========================================================
+   Daily nutrition targets
+   ========================================================== */
+
+.targets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.target-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Progress bar that turns orange once you go past the target */
+.target-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.target-bar span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.target-bar span.over {
+  background: var(--warn);
+}
+
+.inline-inputs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Cut / Maintain / Bulk picker */
+.goal-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.goal-option {
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--text) !important;
+}
+
+.goal-option input {
+  display: none;
+}
+
+.goal-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+@media (max-width: 800px) {
+  .targets-grid,
+  .goal-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Compact weigh-in form that sits above the weight graph */
+.weigh-in-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.weigh-in-form input {
+  max-width: 170px;
+}
+
+/* ==========================================================
+   Mood widget graph and insight
+   ========================================================== */
+
+.mood-rate {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.5rem;
+}
+
+.mood-insight {
+  margin: 0.5rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  font-size: 0.88rem;
+}
+
+.mood-insight.muted {
+  background: var(--surface-2);
+}
+
+/* ==========================================================
+   Weekly snapshot carousel (one stat at a time)
+   ========================================================== */
+
+.weekly-carousel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  outline: none;
+}
+
+.weekly-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.weekly-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15rem;
+  animation: fade-in 0.2s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.weekly-icon {
+  font-size: 1.6rem;
+}
+
+.weekly-label {
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.78rem;
+}
+
+.weekly-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weekly-value small {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.weekly-stat .delta {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.carousel-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.carousel-arrow:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+/* Two bars comparing this week to last week */
+.weekly-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0.6rem;
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 70px 1fr 60px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.compare-row small:last-child {
+  text-align: right;
+}
+
+.target-bar span.faded {
+  opacity: 0.4;
+}
+
+/* Little dots under the carousel; the filled one is the current stat */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.dot-button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+}
+
+.dot-button.active {
+  background: var(--primary);
+  width: 20px;
+  border-radius: 999px;
+}
+
+/* ==========================================================
+   Denser dashboard: wider page, narrower and shorter widgets,
+   tighter spacing so more fits on screen at once
+   ========================================================== */
+
+.container:has(> .dashboard) {
+  max-width: 1680px;
+  padding-top: 1.25rem;
+}
+
+.dashboard .page-header {
+  margin-bottom: 1rem;
+}
+
+.dashboard .page-header h1 {
+  font-size: 1.45rem;
+}
+
+.dashboard .widget-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.dashboard .widget {
+  height: 350px;
+}
+
+.dashboard .widget-header {
+  padding: 0.55rem 0.6rem 0.5rem 0.4rem;
+}
+
+.dashboard .widget-header h3 {
+  font-size: 0.95rem;
+}
+
+.dashboard .widget-icon {
+  width: 26px;
+  height: 26px;
+  font-size: 0.9rem;
+}
+
+.dashboard .widget-body {
+  padding: 0.7rem 0.9rem 0.9rem;
+}
+
+.dashboard .stat-row {
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.dashboard .stat {
+  padding: 0.45rem 0.6rem;
+}
+
+.dashboard .stat-number {
+  font-size: 1.15rem;
+}
+
+.dashboard .widget-list li,
+.dashboard .feed li {
+  padding: 0.38rem 0;
+}
+
+.dashboard .feed li {
+  font-size: 0.85rem;
+}
+
+.dashboard .weekly-value {
+  font-size: 2.2rem;
+}
+
+.dashboard .add-widget {
+  margin-top: 1rem;
+}
+
+/* ==========================================================
+   "Fit" widgets: no inner scrolling, content stretches to fill
+   the card instead of leaving empty space at the bottom
+   ========================================================== */
+
+.widget-body.widget-fit {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Lists spread their rows evenly over the space that's left */
+.fill-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill-list li {
+  flex: 1;
+  min-height: 0;
+}
+
+.one-line,
+.feed-label {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The mood chart grows to fill whatever height is left */
+.fill-chart {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.fill-chart .chart {
+  height: 100%;
+  max-height: 100%;
+}
+
+.widget-fit .mood-rate {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.widget-fit .mood-rate .widget-prompt {
+  margin: 0;
+}
+
+.widget-fit .mood-insight {
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+/* Activity feed carousel: one category per slide */
+.carousel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  outline: none;
+}
+
+.carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.carousel-title {
+  font-weight: 600;
+}
+
+.carousel-arrow-small {
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+}
+
+.carousel .fill-list {
+  animation: fade-in 0.2s ease;
+}
+
+.carousel .carousel-dots {
+  margin-top: 0.4rem;
+}
+
+/* At most 4 widgets per row (8 widgets = two even rows). Each column is
+   at least 280px wide, so smaller screens still drop to 3, 2 or 1 */
+.dashboard .widget-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(280px, calc((100% - 3 * 0.9rem) / 4)), 1fr));
+}
+
+/* ==========================================================
+   New-user experience: demo button, empty widgets, welcome banner
+   ========================================================== */
+
+.demo-login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.demo-login .error-message {
+  width: 100%;
+  margin: 0;
+}
+
+/* Centered placeholder shown in a widget that has no data yet */
+.empty-widget {
+  height: 100%;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  padding: 0.5rem;
+}
+
+.empty-widget p {
+  margin: 0;
+  max-width: 230px;
+  font-size: 0.9rem;
+}
+
+.empty-icon {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.widget-hint {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.center-text {
+  width: 100%;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* Welcome card for brand-new accounts */
+.welcome-banner {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--primary);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.welcome-banner h2 {
+  margin-bottom: 0.25rem;
+}
+
+.welcome-banner p {
+  margin: 0 0 0.75rem;
+}
+
+.welcome-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+.welcome-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.welcome-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.welcome-step:hover {
+  text-decoration: none;
+  outline: 1px solid var(--primary);
+}

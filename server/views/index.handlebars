@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetterMe</title>
+    <!-- Google Font for the whole app -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Apply the saved light/dark theme before the page paints, so it doesn't flash -->
+    <script>
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    </script>
+    {{#each cssFiles}}
+      <link rel="stylesheet" href="/{{this}}" />
+    {{/each}}
+  </head>
+  <body>
+    <div id="root"></div>
+    {{#if isDev}}
+      <!-- React Refresh: required when HTML is served by backend (see Vite backend integration) -->
+      <script type="module">
+        import RefreshRuntime from '{{viteOrigin}}/@react-refresh'
+        RefreshRuntime.injectIntoGlobalHook(window)
+        window.$RefreshReg$ = () => {}
+        window.$RefreshSig$ = () => (type) => type
+        window.__vite_plugin_react_preamble_installed__ = true
+      </script>
+      <script type="module" src="{{viteOrigin}}/@vite/client"></script>
+      <script type="module" src="{{viteOrigin}}/src/main.jsx"></script>
+    {{else}}
+      {{#each jsFiles}}
+        <script type="module" src="/{{this}}"></script>
+      {{/each}}
+    {{/if}}
+  </body>
+</html>
