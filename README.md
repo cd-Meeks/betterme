@@ -38,6 +38,16 @@ You need Node and PostgreSQL installed.
    ```
 5. Open **http://localhost:3000** (not the Vite port).
 
+### Hosting (Render + Neon)
+
+The live version runs on Render (web service) with a Neon Postgres database.
+
+- **Build command:** `npm install --include=dev && npm run build && npm run migrate && npm run seed`
+- **Start command:** `npm start`
+- **Environment variables:** `NODE_ENV=production`, `TZ=America/Denver`, `DATABASE_URL` (Neon, direct connection), plus the optional API keys below.
+
+In production, Express serves the built React files from `client/dist`, session cookies are `Secure`, and every deploy re-runs migrations and resets the demo account.
+
 ### Media lookups (optional)
 
 The Media page can search real catalogs and fill in the title, cover, year, creator and genres. Add these to `.env`:

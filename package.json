@@ -7,7 +7,9 @@
     "server-dev": "node --watch server/server.js",
     "client-dev": "vite client",
     "migrate": "node server/migrate.js",
-    "seed": "node server/seed.js"
+    "seed": "node server/seed.js",
+    "build": "vite build client",
+    "start": "node server/server.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -27,5 +29,8 @@
   "allowScripts": {
     "bcrypt@5.1.1": true,
     "esbuild@0.25.12": true
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -38,6 +38,8 @@ router.post("/register", async (req, res) => {
 
     res.cookie("session_id", sessionId, {
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
     });
 
@@ -76,6 +78,8 @@ router.post("/login", async (req, res) => {
 
     res.cookie("session_id", sessionId, {
       httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
     });
 
