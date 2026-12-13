@@ -42,7 +42,7 @@ You need Node and PostgreSQL installed.
 
 The live version runs on Render (web service) with a Neon Postgres database.
 
-- **Build command:** `npm install --include=dev && npm run build && npm run migrate && npm run seed`
+- **Build command:** `npm install && npm run build && npm run migrate && npm run seed`
 - **Start command:** `npm start`
 - **Environment variables:** `NODE_ENV=production`, `TZ=America/Denver`, `DATABASE_URL` (Neon, direct connection), plus the optional API keys below.
 
