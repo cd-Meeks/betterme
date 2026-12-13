@@ -2,6 +2,7 @@ import "dotenv/config";
 import pool from "./db/connection.js";
 import { createUser, findByUsername } from "./models/users.js";
 import { ensureUserWidgets } from "./models/widgets.js";
+import { search, details } from "./services/catalog.js";
 
 const USERNAME = "demo";
 const PASSWORD = "password123";
@@ -10,6 +11,18 @@ function daysAgo(n) {
   const date = new Date();
   date.setDate(date.getDate() - n);
   return date.toLocaleDateString("en-CA");
+}
+
+async function lookUp(type, title, year) {
+  try {
+    const results = await search(type, title);
+    const match = results.find((r) => r.release_year === year) || results[0];
+    if (!match) return null;
+    return await details(match.source, match.external_id);
+  } catch (err) {
+    console.log(`  No catalog match for "${title}" (${err.message})`);
+    return null;
+  }
 }
 
 function pick(list, i) {
@@ -26,23 +39,32 @@ async function seed() {
   await ensureUserWidgets(id);
 
   const media = [
-    ["book", "Project Hail Mary", "finished", 5, 30, 840],
-    ["movie", "Dune: Part Two", "finished", 4.5, 26, 166],
-    ["game", "Elden Ring", "in_progress", null, null, 1500],
-    ["movie", "The Iron Giant", "finished", 4, 18, 87],
-    ["movie", "Arrival", "finished", 4.5, 12, 116],
-    ["game", "Hades", "finished", 5, 9, 1320],
-    ["movie", "Interstellar", "finished", 5, 6, 169],
-    ["book", "Atomic Habits", "in_progress", null, null, 240],
-    ["movie", "Spider-Man: Across the Spider-Verse", "finished", 4.5, 2, 140],
+    ["book", "Project Hail Mary", 2021, "finished", 5, 30, 840],
+    ["movie", "Dune: Part Two", 2024, "finished", 4.5, 26, 166],
+    ["game", "Elden Ring", 2022, "in_progress", null, null, 1500],
+    ["movie", "The Iron Giant", 1999, "finished", 4, 18, 87],
+    ["movie", "Arrival", 2016, "finished", 4.5, 12, 116],
+    ["game", "Hades", 2020, "finished", 5, 9, 1320],
+    ["movie", "Interstellar", 2014, "finished", 5, 6, 169],
+    ["book", "Atomic Habits", 2018, "in_progress", null, null, 240],
+    ["movie", "Spider-Man: Across the Spider-Verse", 2023, "finished", 4.5, 2, 140],
   ];
-  for (const [i, [type, title, status, rating, ago, minutes]] of media.entries()) {
+  let covers = 0;
+  for (const [i, [type, title, year, status, rating, ago, minutes]] of media.entries()) {
+    const info = await lookUp(type, title, year);
+    if (info?.cover_url) covers++;
     await pool.query(
-      `INSERT INTO media_entries (user_id, type, title, status, rating, completion_date, time_spent, created_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW() - ($8 || ' days')::interval)`,
-      [id, type, title, status, rating, ago === null ? null : daysAgo(ago), minutes, ago ?? 35 - i]
+      `INSERT INTO media_entries (user_id, type, title, status, rating, completion_date, time_spent, created_at,
+         external_source, external_id, cover_url, release_year, creator, genres)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW() - ($8 || ' days')::interval, $9, $10, $11, $12, $13, $14)`,
+      [
+        id, type, info?.title || title, status, rating, ago === null ? null : daysAgo(ago), minutes, ago ?? 35 - i,
+        info?.source ?? null, info?.external_id ?? null, info?.cover_url ?? null,
+        info?.release_year ?? year, info?.creator?.slice(0, 255) ?? null, info?.genres?.slice(0, 255) ?? null,
+      ]
     );
   }
+  console.log(`Found covers for ${covers} of ${media.length} demo media entries.`);
 
   const lifts = [
     [["Bench Press", 4, 8, 155], ["Incline Dumbbell Press", 3, 10, 50], ["Tricep Pushdown", 3, 12, 40]],
