@@ -2,6 +2,8 @@
 
 **CS 2610 Final Project · Calvin Mecham (solo)**
 
+**Live site:** https://betterme-vmlk.onrender.com (click **Try the demo account** on the login page). The free server sleeps when idle, so the first load can take up to a minute.
+
 BetterMe is a personal dashboard for tracking your progress toward being a more well-rounded person. You log in and get one dashboard made of widgets you can turn on, turn off and reorder. Each widget tracks one part of your life, and a few of them look across all of it.
 
 See [PROPOSAL.md](PROPOSAL.md) for the original proposal.
