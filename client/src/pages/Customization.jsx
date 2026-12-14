@@ -12,7 +12,10 @@ export default function Customization() {
   useEffect(() => {
     if (!user) return;
     api("/api/widgets")
-      .then((data) => setWidgets(data.widgets))
+      .then((data) => {
+        setWidgets(data.widgets);
+        setError("");
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [user]);
@@ -24,6 +27,7 @@ export default function Customization() {
         body: { enabled: !widget.enabled },
       });
       setWidgets((list) => list.map((w) => (w.id === saved.id ? { ...w, enabled: saved.enabled } : w)));
+      setError("");
     } catch (err) {
       setError(err.message);
     }
@@ -42,6 +46,7 @@ export default function Customization() {
           api(`/api/widgets/${w.id}`, { method: "PUT", body: { position: w.position } })
         )
       );
+      setError("");
     } catch (err) {
       setError(err.message);
     }
