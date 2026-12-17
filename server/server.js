@@ -18,6 +18,7 @@ import moodsController from "./controllers/moods.js";
 import summaryController from "./controllers/summary.js";
 import catalogController from "./controllers/catalog.js";
 import foodsController from "./controllers/foods.js";
+import { startDemoTopUp } from "./demoTopUp.js";
 import nutritionProfileController from "./controllers/nutritionProfile.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -96,5 +97,6 @@ if (process.env.NODE_ENV === "production") {
 }
 
 app.listen(PORT, () => {
+  startDemoTopUp();
   console.log(`Server running on http://localhost:${PORT}`);
 });

@@ -44,11 +44,11 @@ You need Node and PostgreSQL installed.
 
 The live version runs on Render (web service) with a Neon Postgres database.
 
-- **Build command:** `npm install && npm run build && npm run migrate && npm run seed`
+- **Build command:** `npm install && npm run build && npm run migrate` (run `npm run seed` once, or add it back to the build command, only when you want to reset the demo account)
 - **Start command:** `npm start`
 - **Environment variables:** `NODE_ENV=production`, `TZ=America/Denver`, `DATABASE_URL` (Neon, direct connection), plus the optional API keys below.
 
-In production, Express serves the built React files from `client/dist`, session cookies are `Secure`, and every deploy re-runs migrations and resets the demo account.
+In production, Express serves the built React files from `client/dist`, session cookies are `Secure`, and every deploy re-runs migrations. The demo account keeps its data across deploys and is topped up automatically.
 
 ### Media lookups (optional)
 
@@ -63,7 +63,7 @@ USDA_API_KEY=your_usda_key        # meal builder (api.data.gov/signup, free)
 
 Book search works with no key. Without `USDA_API_KEY` the meal builder falls back to USDA's shared demo key, which only allows a handful of lookups per hour. If a key is missing, that search shows a message and you can still type a title by hand. Restart `npm run server-dev` after editing `.env`.
 
-**Demo account** (after `npm run seed`): username `demo`, password `password123`. Running the seed again resets the demo account.
+**Demo account** (after `npm run seed`): username `demo`, password `password123`. Running the seed again resets the demo account. While the server runs, it also tops the demo account up: on startup and every 6 hours it adds workouts, meals, sleep, mood and weigh-ins for any of the last 14 days that are missing them, without touching existing entries, so the dashboard never goes stale.
 
 ## Features
 

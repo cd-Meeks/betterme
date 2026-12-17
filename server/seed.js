@@ -3,6 +3,7 @@ import pool from "./db/connection.js";
 import { createUser, findByUsername } from "./models/users.js";
 import { ensureUserWidgets } from "./models/widgets.js";
 import { search, details } from "./services/catalog.js";
+import { LIFTS as lifts, MEALS as meals, SLEEP_HOURS as hours, MOOD_NOTES as notes, pick } from "./demoData.js";
 
 const USERNAME = "demo";
 const PASSWORD = "password123";
@@ -25,9 +26,6 @@ async function lookUp(type, title, year) {
   }
 }
 
-function pick(list, i) {
-  return list[i % list.length];
-}
 
 async function seed() {
   const existing = await findByUsername(USERNAME);
@@ -66,11 +64,6 @@ async function seed() {
   }
   console.log(`Found covers for ${covers} of ${media.length} demo media entries.`);
 
-  const lifts = [
-    [["Bench Press", 4, 8, 155], ["Incline Dumbbell Press", 3, 10, 50], ["Tricep Pushdown", 3, 12, 40]],
-    [["Squat", 4, 6, 205], ["Romanian Deadlift", 3, 8, 155], ["Leg Press", 3, 12, 270], ["Incline Walk", "cardio", 15, "moderate"]],
-    [["Pull-ups", 4, 8, 0], ["Barbell Row", 4, 8, 135], ["Bicep Curl", 3, 12, 30], ["Bike", "cardio", 20, "hard"]],
-  ];
   let workoutCount = 0;
   for (let ago = 34; ago >= 0; ago--) {
     const day = new Date();
@@ -98,11 +91,6 @@ async function seed() {
     workoutCount++;
   }
 
-  const meals = [
-    ["Oatmeal with banana", 380, 12, 68, 7], ["Eggs and toast", 450, 24, 30, 24], ["Turkey sandwich", 620, 38, 58, 22],
-    ["Chicken rice bowl", 710, 48, 82, 16], ["Spaghetti", 780, 30, 110, 22], ["Protein shake", 220, 30, 12, 4],
-    ["Burrito", 850, 36, 92, 34], ["Salad with chicken", 520, 42, 18, 30],
-  ];
   for (let ago = 20; ago >= 0; ago--) {
     if (ago % 6 === 4) continue;
     for (let m = 0; m < 3; m++) {
@@ -130,7 +118,6 @@ async function seed() {
     );
   }
 
-  const hours = [7.5, 6, 8, 5.5, 7, 6.5, 9, 7, 6, 8.5, 5, 7.5, 6.5, 8];
   for (let ago = 20; ago >= 0; ago--) {
     const h = pick(hours, ago);
     await pool.query(
@@ -139,7 +126,6 @@ async function seed() {
     );
   }
 
-  const notes = ["Good day at work", "Tired", null, "Great workout", null, "Finals stress", "Hung out with friends"];
   for (let ago = 20; ago >= 1; ago--) {
     const rating = Math.max(1, Math.min(5, Math.round((pick(hours, ago) - 4) * 2) / 2 + (ago % 3 === 0 ? 0.5 : 0)));
     await pool.query(
