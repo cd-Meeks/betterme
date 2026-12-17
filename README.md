@@ -18,6 +18,18 @@ Auth (sessions in httpOnly cookies, bcrypt passwords) comes from the class start
 
 ## Running it
 
+### Hosting (Render + Neon)
+
+The live version runs on Render (web service) with a Neon Postgres database.
+
+- **Build command:** `npm install && npm run build && npm run migrate` (run `npm run seed` once, or add it back to the build command, only when you want to reset the demo account)
+- **Start command:** `npm start`
+- **Environment variables:** `NODE_ENV=production`, `TZ=America/Denver`, `DATABASE_URL` (Neon, direct connection), plus the optional API keys below.
+
+In production, Express serves the built React files from `client/dist`, session cookies are `Secure`, and every deploy re-runs migrations. The demo account keeps its data across deploys and is topped up automatically.
+
+### Running Locally
+
 You need Node and PostgreSQL installed.
 
 1. Create a database user and database. In `psql` as your superuser:
@@ -40,15 +52,6 @@ You need Node and PostgreSQL installed.
    ```
 5. Open **http://localhost:3000** (not the Vite port).
 
-### Hosting (Render + Neon)
-
-The live version runs on Render (web service) with a Neon Postgres database.
-
-- **Build command:** `npm install && npm run build && npm run migrate` (run `npm run seed` once, or add it back to the build command, only when you want to reset the demo account)
-- **Start command:** `npm start`
-- **Environment variables:** `NODE_ENV=production`, `TZ=America/Denver`, `DATABASE_URL` (Neon, direct connection), plus the optional API keys below.
-
-In production, Express serves the built React files from `client/dist`, session cookies are `Secure`, and every deploy re-runs migrations. The demo account keeps its data across deploys and is topped up automatically.
 
 ### Media lookups (optional)
 
